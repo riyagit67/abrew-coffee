@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ABREW — Coffee From A to Z | Mumbai</title>
+<meta name="description" content="ABREW serves 26 extraordinary coffees — one for every letter of the alphabet. From Affogato to Zorro, discover Mumbai's most unique coffee experience.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,600&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root { --black: #0D0D0D; --white: #FAFAFA; --gray-100: #F4F4F2; --gray-200: #E8E8E5; --gray-400: #AEADA8; --gray-600: #6B6A66; --accent: #C8853A; }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'Inter', sans-serif; background: var(--white); color: var(--black); overflow-x: hidden; }
+  nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; display: flex; justify-content: space-between; align-items: center; padding: 1.5rem 5vw; background: rgba(250,250,250,0.92); backdrop-filter: blur(12px); border-bottom: 1px solid var(--gray-200); }
+  .logo { font-family: 'Cormorant Garamond', serif; font-size: 1.5rem; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: var(--black); }
+  .logo em { font-style: italic; color: var(--accent); }
+  nav ul { list-style: none; display: flex; gap: 2.5rem; }
+  nav a { text-decoration: none; color: var(--gray-600); font-size: 0.75rem; letter-spacing: 0.12em; text-transform: uppercase; font-weight: 400; transition: color 0.2s; }
+  nav a:hover { color: var(--black); }
+  .hero { min-height: 100vh; display: grid; grid-template-columns: 1fr 1fr; padding-top: 5rem; }
+  .hero-left { display: flex; flex-direction: column; justify-content: center; padding: 6rem 5vw; border-right: 1px solid var(--gray-200); }
+  .hero-tag { font-size: 0.7rem; letter-spacing: 0.25em; text-transform: uppercase; color: var(--gray-400); margin-bottom: 2rem; }
+  .hero h1 { font-family: 'Cormorant Garamond', serif; font-size: clamp(3.5rem, 6vw, 6rem); font-weight: 300; line-height: 1.05; margin-bottom: 2rem; }
+  .hero h1 em { font-style: italic; color: var(--accent); display: block; }
+  .hero-sub { font-size: 0.9rem; color: var(--gray-600); line-height: 1.8; max-width: 380px; font-weight: 300; margin-bottom: 3rem; }
+  .hero-cta { display: inline-block; background: var(--black); color: var(--white); padding: 0.9rem 2rem; text-decoration: none; font-size: 0.75rem; letter-spacing: 0.12em; text-transform: uppercase; font-weight: 500; transition: background 0.2s; align-self: flex-start; }
+  .hero-cta:hover { background: var(--accent); }
+  .hero-right { display: flex; flex-direction: column; justify-content: flex-end; padding: 6rem 5vw; background: var(--gray-100); position: relative; overflow: hidden; }
+  .hero-big-letter { position: absolute; top: -2rem; right: -1rem; font-family: 'Cormorant Garamond', serif; font-size: 28vw; font-weight: 600; font-style: italic; color: var(--gray-200); line-height: 1; pointer-events: none; }
+  .hero-stats { display: flex; flex-direction: column; gap: 2rem; position: relative; z-index: 1; }
+  .hero-stat { border-top: 1px solid var(--gray-200); padding-top: 1.25rem; }
+  .hero-stat-num { font-family: 'Cormorant Garamond', serif; font-size: 2.5rem; font-weight: 300; color: var(--black); line-height: 1; }
+  .hero-stat-label { font-size: 0.7rem; color: var(--gray-400); letter-spacing: 0.1em; text-transform: uppercase; margin-top: 0.3rem; }
+  .marquee-wrap { overflow: hidden; border-top: 1px solid var(--gray-200); border-bottom: 1px solid var(--gray-200); padding: 1rem 0; }
+  .marquee-track { display: flex; gap: 3rem; animation: marquee 24s linear infinite; white-space: nowrap; }
+  .marquee-track span { font-family: 'Cormorant Garamond', serif; font-size: 1rem; font-style: italic; font-weight: 300; color: var(--gray-400); flex-shrink: 0; }
+  .marquee-track span b { color: var(--accent); font-style: normal; font-weight: 600; margin-right: 0.3rem; }
+  @keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+  .menu-section { padding: 6rem 5vw; }
+  .section-label { font-size: 0.7rem; letter-spacing: 0.25em; text-transform: uppercase; color: var(--gray-400); margin-bottom: 1rem; display: block; }
+  .section-title { font-family: 'Cormorant Garamond', serif; font-size: clamp(2rem, 4vw, 3.5rem); font-weight: 300; margin-bottom: 4rem; line-height: 1.1; }
+  .section-title em { font-style: italic; color: var(--accent); }
+  .menu-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); border-top: 1px solid var(--gray-200); border-left: 1px solid var(--gray-200); }
+  .menu-card { padding: 2rem 1.5rem; border-bottom: 1px solid var(--gray-200); border-right: 1px solid var(--gray-200); transition: background 0.15s; }
+  .menu-card:hover { background: var(--gray-100); }
+  .card-top { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 0.5rem; }
+  .menu-letter { font-family: 'Cormorant Garamond', serif; font-size: 2.5rem; font-weight: 300; font-style: italic; color: var(--gray-200); line-height: 1; }
+  .menu-price { font-size: 0.8rem; font-weight: 500; color: var(--gray-400); margin-top: 0.5rem; }
+  .menu-name { font-family: 'Cormorant Garamond', serif; font-size: 1.25rem; font-weight: 600; color: var(--black); margin-bottom: 0.5rem; }
+  .menu-desc { font-size: 0.78rem; color: var(--gray-600); line-height: 1.7; font-weight: 300; }
+  .story { display: grid; grid-template-columns: 1fr 1fr; border-top: 1px solid var(--gray-200); }
+  .story-left { padding: 6rem 5vw; background: var(--black); color: var(--white); }
+  .story-left .section-label { color: var(--gray-600); }
+  .story-left .section-title { color: var(--white); }
+  .story-left p { font-size: 0.88rem; color: var(--gray-400); line-height: 1.9; font-weight: 300; margin-bottom: 1rem; max-width: 420px; }
+  .story-right { padding: 6rem 5vw; background: var(--gray-100); display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; }
+  .story-az { font-family: 'Cormorant Garamond', serif; font-size: clamp(5rem, 12vw, 10rem); font-weight: 300; font-style: italic; color: var(--black); line-height: 1; }
+  .story-az span { color: var(--accent); }
+  .story-tagline { font-size: 0.7rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gray-400); margin-top: 1rem; }
+  .cta-section { padding: 6rem 5vw; border-top: 1px solid var(--gray-200); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 2rem; }
+  .cta-text h2 { font-family: 'Cormorant Garamond', serif; font-size: clamp(2rem, 4vw, 3rem); font-weight: 300; }
+  .cta-text h2 em { font-style: italic; color: var(--accent); }
+  .cta-text p { font-size: 0.85rem; color: var(--gray-600); margin-top: 0.5rem; font-weight: 300; }
+  .cta-btn { display: inline-block; border: 1px solid var(--black); color: var(--black); background: transparent; padding: 1rem 2.5rem; text-decoration: none; font-size: 0.75rem; letter-spacing: 0.12em; text-transform: uppercase; font-weight: 500; transition: all 0.2s; }
+  .cta-btn:hover { background: var(--black); color: var(--white); }
+  footer { padding: 2rem 5vw; border-top: 1px solid var(--gray-200); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; }
+  footer p { font-size: 0.72rem; color: var(--gray-400); }
+  @media (max-width: 768px) { .hero { grid-template-columns: 1fr; } .hero-right { display: none; } .story { grid-template-columns: 1fr; } .cta-section { flex-direction: column; align-items: flex-start; } nav ul { display: none; } }
+</style>
+</head>
+<body>
+<nav>
+  <div class="logo">AB<em>rew</em></div>
+  <ul><li><a href="#menu">Menu</a></li><li><a href="#story">Our Story</a></li><li><a href="#visit">Visit</a></li></ul>
+</nav>
+
+<section class="hero">
+  <div class="hero-left">
+    <p class="hero-tag">Mumbai · Est. 2024</p>
+    <h1>Coffee<em>from A to Z.</em></h1>
+    <p class="hero-sub">26 extraordinary coffees — one for every letter of the alphabet. From a silky Affogato to a fierce Zorro, your next favourite cup is waiting.</p>
+    <a href="#menu" class="hero-cta">Explore the Menu →</a>
+  </div>
+  <div class="hero-right">
+    <div class="hero-big-letter">A</div>
+    <div class="hero-stats">
+      <div class="hero-stat"><div class="hero-stat-num">26</div><div class="hero-stat-label">Unique Coffees</div></div>
+      <div class="hero-stat"><div class="hero-stat-num">4</div><div class="hero-stat-label">Mumbai Locations</div></div>
+      <div class="hero-stat"><div class="hero-stat-num">100%</div><div class="hero-stat-label">Single Origin Beans</div></div>
+    </div>
+  </div>
+</section>
+
+<div class="marquee-wrap">
+  <div class="marquee-track">
+    <span><b>A</b>ffogato</span><span><b>B</b>ulletproof</span><span><b>C</b>appuccino</span><span><b>D</b>algona</span><span><b>E</b>spresso</span><span><b>F</b>lat White</span><span><b>G</b>ibraltar</span><span><b>H</b>orchata Latte</span><span><b>I</b>ced Americano</span><span><b>J</b>ava Chip</span><span><b>K</b>opi Luwak</span><span><b>L</b>ungo</span><span><b>M</b>acchiato</span><span><b>N</b>itro Cold Brew</span><span><b>O</b>at Milk Latte</span><span><b>P</b>our Over</span><span><b>Q</b>ahwa</span><span><b>R</b>istretto</span><span><b>S</b>hakerato</span><span><b>T</b>urkish Coffee</span><span><b>U</b>ji Coffee</span><span><b>V</b>ienna Coffee</span><span><b>W</b>hite Mocha</span><span><b>X</b>ocolatl Mocha</span><span><b>Y</b>uzu Latte</span><span><b>Z</b>orro</span><span><b>A</b>ffogato</span><span><b>B</b>ulletproof</span><span><b>C</b>appuccino</span><span><b>D</b>algona</span><span><b>E</b>spresso</span><span><b>F</b>lat White</span><span><b>G</b>ibraltar</span><span><b>H</b>orchata Latte</span><span><b>I</b>ced Americano</span><span><b>J</b>ava Chip</span><span><b>K</b>opi Luwak</span><span><b>L</b>ungo</span><span><b>M</b>acchiato</span><span><b>N</b>itro Cold Brew</span><span><b>O</b>at Milk Latte</span><span><b>P</b>our Over</span><span><b>Q</b>ahwa</span><span><b>R</b>istretto</span><span><b>S</b>hakerato</span><span><b>T</b>urkish Coffee</span><span><b>U</b>ji Coffee</span><span><b>V</b>ienna Coffee</span><span><b>W</b>hite Mocha</span><span><b>X</b>ocolatl Mocha</span><span><b>Y</b>uzu Latte</span><span><b>Z</b>orro</span>
+  </div>
+</div>
+
+<section class="menu-section" id="menu">
+  <span class="section-label">The Full Alphabet</span>
+  <h2 class="section-title">Every letter.<br><em>A perfect cup.</em></h2>
+  <div class="menu-grid">
+    <div class="menu-card"><div class="card-top"><div class="menu-letter">A</div><div class="menu-price">₹320</div></div><div class="menu-name">Affogato</div><div class="menu-desc">Hot espresso poured over cold vanilla gelato. Italy's most elegant collision of temperatures.</div></div>
+    <div class="menu-card"><div class="card-top"><div class="menu-letter">B</div><div class="menu-price">₹380</div></div><div class="menu-name">Bulletproof Coffee</div><div class="menu-desc">Blended espresso with grass-fed butter and MCT oil. Rich, frothy, and surprisingly satisfying.</div></div>
+    <div class="menu-card"><div class="card-top"><div class="menu-letter">C</div><div class="menu-price">₹260</div></div><div class="menu-name">Cappuccino</div><div class="menu-desc">The Italian classic — equal parts espresso, steamed milk, and thick velvety foam. Perfected.</div></div>
+    <div class="menu-card"><div class="card-top"><div class="menu-letter">D</div><div class="menu-price">₹290</div></div><div class="menu-name">Dalgona Coffee</div><div class="menu-desc">Whipped coffee cloud floating over cold milk. The viral sensation, done the right way.</div></div>
+    <div class="menu-card"><div class="card-top"><div class="menu-letter">E</div><div class="menu-price">₹180</div></div><div class="menu-name">Espresso</div><div class="menu-desc">Concentrated, intense, pure. Our single-origin blend roasted in-house for maximum depth.</div></div>
+    <div class="menu-card"><div class="card-top"><div class="menu-letter">F</div><div class="menu-price">₹280</div></div><div class="menu-name">Flat White</div><div class="menu-desc">Double ristretto with silky microfoam. Stronger than a latte, smaller than a cappuccino.</div></div>
+    <div class="menu-card"><div class="card-top"><div class="menu-letter">G</div><div class="menu-price">₹240</div></div><div class="menu-name">Gibraltar</div><div class="menu-desc">A barista's secret — espresso with a touch of milk, served in a small sturdy glass.</div></div>
+    <div class="menu-card"><div class="card-top"><div class="menu-letter">H</div><div class="menu-price">₹340</div></div><div class="menu-name">Horchata Latte</div><div class="menu-desc">Espresso meets cinnamon-rice milk. One of the most unexpected combinations you'll love.</div></div>
+    <div class="menu-card"><div class="card-top"><div class="menu-letter">I</div><div class="menu-price">₹220</div></div><div class="menu-name">Iced Americano</div><div class="menu-desc">Espresso over ice with cold water. Simple, clean, endlessly refreshing. Our summer staple.</div></div>
+    <div class="menu-card"><div class="card-top"><div class="menu-letter">J</div><div class="menu-price">₹360</div></div><div class="menu-name">Java Chip Latte</div><div class="menu-desc">Espresso blended with dark chocolate chips and milk. Topped with whipped cream. Justified.</div></div>
+    <div class="menu-card"><div class="card-top"><div class="menu-letter">K</div><div class="menu-price">₹980</div></div><div class="menu-name">Kopi Luwak</div><div class="menu-desc">The world's most legendary coffee — ethically sourced, impossibly smooth, unforgettable.</div></div>
+    <div class="menu-card"><div class="card-top"><div class="menu-letter">L</div><div class="menu-price">₹200</div></div><div class="menu-name">Lungo</div><div class="menu-desc">A long espresso — more water, more nuance. Milder than a shot, deeper than an Americano.</div></div>
+    <div class="menu-card"><div class="card-top"><div class="menu-letter">M</div><div class="menu-price">₹210</div></div><div class="menu-name">Macchiato</div><div class="menu-desc">Espresso stained with a dollop of foam. Intense, focused. For those who mean business.</div></div>
+    <div class="menu-card"><div class="card-top"><div class="menu-letter">N</div><div class="menu-price">₹350</div></div><div class="menu-name">Nitro Cold Brew</div><div class="menu-desc">Cold brew on nitrogen — poured like a stout, creamy without dairy. Half drink, half theatre.</div></div>
+    <div class="menu-card"><div class="card-top"><div class="menu-letter">O</div><div class="menu-price">₹300</div></div><div class="menu-name">Oat Milk Latte</div><div class="menu-desc">Our espresso with locally sourced oat milk. Naturally sweet, creamy, planet-friendly.</div></div>
+    <div class="menu-card"><div class="card-top"><div class="menu-letter">P</div><div class="menu-price">₹320</div></div><div class="menu-name">Pour Over</div><div class="menu-desc">Brewed slowly by hand. Strips coffee back to its essence — patience rewarded every sip.</div></div>
+    <div class="menu-card"><div class="card-top"><div class="menu-letter">Q</div><div class="menu-price">₹340</div></div><div class="menu-name">Qahwa</div><div class="menu-desc">Ancient Arabian coffee brewed with cardamom, saffron, and rosewater. A ritual in a cup.</div></div>
+    <div class="menu-card"><div class="card-top"><div class="menu-letter">R</div><div class="menu-price">₹190</div></div><div class="menu-name">Ristretto</div><div class="menu-desc">Half the water, twice the intensity. The most concentrated expression of our beans.</div></div>
+    <div class="menu-card"><div class="card-top"><div class="menu-letter">S</div><div class="menu-price">₹280</div></div><div class="menu-name">Shakerato</div><div class="menu-desc">Italian iced coffee — espresso shaken hard over ice until silky and foamy. Summer in a glass.</div></div>
+    <div class="menu-card"><div class="card-top"><div class="menu-letter">T</div><div class="menu-price">₹250</div></div><div class="menu-name">Turkish Coffee</div><div class="menu-desc">Ground coffee simmered in a copper cezve with cardamom. Thick, unfiltered, deeply traditional.</div></div>
+    <div class="menu-card"><div class="card-top"><div class="menu-letter">U</div><div class="menu-price">₹370</div></div><div class="menu-name">Uji Coffee</div><div class="menu-desc">A Kenyan highland specialty — bright, wine-like acidity with fruity complexity. Always surprising.</div></div>
+    <div class="menu-card"><div class="card-top"><div class="menu-letter">V</div><div class="menu-price">₹310</div></div><div class="menu-name">Vienna Coffee</div><div class="menu-desc">Strong espresso crowned with whipped cream. A Viennese classic — no sugar needed.</div></div>
+    <div class="menu-card"><div class="card-top"><div class="menu-letter">W</div><div class="menu-price">₹330</div></div><div class="menu-name">White Mocha</div><div class="menu-desc">Espresso with white chocolate and steamed milk. Sweeter, creamier, unapologetically indulgent.</div></div>
+    <div class="menu-card"><div class="card-top"><div class="menu-letter">X</div><div class="menu-price">₹360</div></div><div class="menu-name">Xocolatl Mocha</div><div class="menu-desc">Espresso with dark cacao, chilli, and cinnamon. Inspired by the ancient Aztec tradition.</div></div>
+    <div class="menu-card"><div class="card-top"><div class="menu-letter">Y</div><div class="menu-price">₹350</div></div><div class="menu-name">Yuzu Latte</div><div class="menu-desc">Japanese yuzu citrus meets espresso and steamed milk. Delicate, floral, utterly unlike anything else.</div></div>
+    <div class="menu-card"><div class="card-top"><div class="menu-letter">Z</div><div class="menu-price">₹220</div></div><div class="menu-name">Zorro</div><div class="menu-desc">Double ristretto over a splash of water. The final boss. Hits last and lingers longest.</div></div>
+  </div>
+</section>
+
+<section class="story" id="story">
+  <div class="story-left">
+    <span class="section-label">Our Story</span>
+    <h2 class="section-title">We didn't pick 26 coffees.<br><em>The alphabet did.</em></h2>
+    <p>ABREW started as a simple obsession: what if one café could offer a genuinely great version of every style of coffee in the world? Not a gimmick — a real menu, with real craft behind every letter.</p>
+    <p>Our beans are sourced from single-origin farms across Ethiopia, Colombia, Kenya, Yemen, and Indonesia. Our baristas train for six months before serving their first cup.</p>
+    <p>From Affogato to Zorro — every letter has a story. Come find yours.</p>
+  </div>
+  <div class="story-right">
+    <div class="story-az">A<span>–</span>Z</div>
+    <p class="story-tagline">26 Coffees · One Café · Mumbai</p>
+  </div>
+</section>
+
+<section class="cta-section" id="visit">
+  <div class="cta-text">
+    <h2>Find your<br><em>letter.</em></h2>
+    <p>Bandra · Colaba · Powai · Lower Parel<br>Open daily 7am – 11pm</p>
+  </div>
+  <a href="tel:+912212345678" class="cta-btn">Reserve a Table →</a>
+</section>
+
+<footer>
+  <div class="logo">AB<em>rew</em></div>
+  <p>© 2025 ABREW Coffee Co. Mumbai, India.</p>
+</footer>
+</body>
+</html>
